@@ -1,0 +1,169 @@
+:host {
+  display: block;
+  width: var(--w, 96px);
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:host([data-size='xs']) {
+  --w: 24px;
+}
+
+@media (min-width: 700px) {
+  :host([data-size='xs']) {
+    --w: 30px;
+  }
+}
+
+:host([data-size='sm']) {
+  --w: 52px;
+}
+
+:host([data-size='lg']) {
+  --w: 124px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6.5cqw;
+  overflow: hidden;
+  background: #17100b;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 55%),
+    inset 0 0 0 1px rgb(255 226 150 / 18%);
+  transition:
+    filter 0.18s ease,
+    opacity 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.card__number {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffedc2;
+  -webkit-text-stroke: 1.1cqw #2a1607;
+  paint-order: stroke fill;
+  text-shadow: 0 0.8cqw 1.8cqw rgb(0 0 0 / 65%);
+  pointer-events: none;
+}
+
+.card__number--corner {
+  top: 7cqw;
+  left: 9cqw;
+  font-size: 21cqw;
+}
+
+.card__number--center {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 4cqw;
+  font-size: 44cqw;
+}
+
+.card__fallback,
+.card__back-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5cqw;
+  padding: 9cqw;
+  text-align: center;
+  font-family: var(--font-display);
+  color: var(--c-parchment);
+  background: linear-gradient(160deg, #4a4a4a, #161616);
+  border: 3.5cqw solid rgb(230 179 74 / 55%);
+}
+
+.card[data-suit='vert'] .card__fallback {
+  background: linear-gradient(160deg, #12775b, #062a1f);
+}
+
+.card[data-suit='jaune'] .card__fallback {
+  background: linear-gradient(160deg, #b07c24, #4a2c07);
+}
+
+.card[data-suit='violet'] .card__fallback {
+  background: linear-gradient(160deg, #6c3ba3, #2a1244);
+}
+
+.card[data-suit='noir'] .card__fallback {
+  background: linear-gradient(160deg, #3a3a44, #0a0a0e);
+}
+
+.card[data-type='fuite'] .card__fallback {
+  background: linear-gradient(160deg, #2b597a, #0b1c2c);
+}
+
+.card[data-type='pirate'] .card__fallback {
+  background: linear-gradient(160deg, #8e2026, #340a0d);
+}
+
+.card[data-type='sirene'] .card__fallback {
+  background: linear-gradient(160deg, #0e6a7e, #0a2140);
+}
+
+.card[data-type='skull_king'] .card__fallback {
+  background: linear-gradient(160deg, #4a2a72, #0a0714);
+}
+
+.card[data-type='tigresse'] .card__fallback {
+  background: linear-gradient(160deg, #b0681c, #3c1c08);
+}
+
+.card__fallback-value {
+  font-size: 44cqw;
+  line-height: 1;
+  color: #ffedc2;
+  text-shadow: 0 1cqw 2cqw rgb(0 0 0 / 55%);
+}
+
+.card__fallback-name {
+  font-size: 17cqw;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.card__back-fallback {
+  background: repeating-linear-gradient(45deg, #0c1b30 0 7cqw, #122744 7cqw 14cqw);
+}
+
+.card__back-mark {
+  display: grid;
+  place-items: center;
+  width: 54cqw;
+  height: 54cqw;
+  border: 1.4cqw solid rgb(240 200 110 / 55%);
+  border-radius: 50%;
+  font-size: 26cqw;
+  color: rgb(246 214 140 / 85%);
+}
+
+.card--playable {
+  box-shadow:
+    0 0 0 2px rgb(247 217 139 / 90%),
+    0 0 16px rgb(247 217 139 / 35%),
+    0 6px 16px rgb(0 0 0 / 55%);
+}
+
+.card--disabled {
+  filter: grayscale(0.85) brightness(0.62);
+  opacity: 0.8;
+}

@@ -1,0 +1,25 @@
+<div class="shell">
+  @if (!sessionState()) {
+    <app-home />
+  } @else if (fatal(); as message) {
+    <main class="fatal">
+      <section class="fatal__panel panel" role="alert">
+        <h1 class="fatal__title">Oups, moussaillon</h1>
+        <p class="fatal__text">{{ message }}</p>
+        <button type="button" class="btn btn--primary" (click)="leave()">Retour à l'accueil</button>
+      </section>
+    </main>
+  } @else if (gameState(); as state) {
+    @if (state.phase === 'lobby') {
+      <app-lobby />
+    } @else {
+      <app-game />
+    }
+  } @else {
+    <main class="loading" role="status" aria-live="polite">
+      <span class="loading__spinner" aria-hidden="true"></span>
+      <p class="loading__text">Connexion à la partie…</p>
+    </main>
+  }
+  <app-toast-container />
+</div>

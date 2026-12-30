@@ -1,0 +1,32 @@
+<div
+  class="badge"
+  [class.badge--active]="active()"
+  [class.badge--me]="isMe()"
+  [class.badge--stacked]="stacked()"
+>
+  <div class="badge__avatar" aria-hidden="true">{{ initial() }}</div>
+  <div class="badge__body">
+    <div class="badge__head">
+      <span class="badge__name" [title]="name()">{{ name() }}</span>
+      @if (isHost()) {
+        <span class="badge__tag badge__tag--host" title="Capitaine de la partie">Cap.</span>
+      }
+      @if (isMe()) {
+        <span class="badge__tag">Toi</span>
+      }
+    </div>
+    <div class="badge__stats">
+      <span class="badge__stat" [title]="bidTitle()">
+        <span class="badge__label">Pari</span> <b>{{ bidText() }}</b>
+      </span>
+      <span class="badge__sep" aria-hidden="true">·</span>
+      <span class="badge__stat" title="Plis remportés">
+        <span class="badge__label">Plis</span> <b>{{ won() }}</b>
+      </span>
+    </div>
+    <div class="badge__score" title="Score total">{{ score() }} pts</div>
+  </div>
+  @if (active()) {
+    <span class="badge__pulse" aria-hidden="true"></span>
+  }
+</div>

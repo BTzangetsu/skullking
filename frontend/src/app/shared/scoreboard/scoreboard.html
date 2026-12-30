@@ -1,0 +1,57 @@
+<div class="scoreboard" role="dialog" aria-modal="true" aria-labelledby="scoreboard-title">
+  <div class="scoreboard__panel panel">
+    <p class="scoreboard__eyebrow">Manche 10 terminée</p>
+    <h2 id="scoreboard-title" class="scoreboard__title">Classement final</h2>
+
+    <div class="podium" aria-hidden="true">
+      @if (podium().second; as p) {
+        <div class="podium__col podium__col--2">
+          <span class="podium__name" [title]="p.name">{{ p.name }}</span>
+          <span class="podium__score">{{ p.score }} pts</span>
+          <div class="podium__bar">
+            <span class="podium__place">2</span>
+          </div>
+        </div>
+      }
+      @if (podium().first; as p) {
+        <div class="podium__col podium__col--1">
+          <span class="podium__crown" aria-hidden="true">♛</span>
+          <span class="podium__name" [title]="p.name">{{ p.name }}</span>
+          <span class="podium__score">{{ p.score }} pts</span>
+          <div class="podium__bar">
+            <span class="podium__place">1</span>
+          </div>
+        </div>
+      }
+      @if (podium().third; as p) {
+        <div class="podium__col podium__col--3">
+          <span class="podium__name" [title]="p.name">{{ p.name }}</span>
+          <span class="podium__score">{{ p.score }} pts</span>
+          <div class="podium__bar">
+            <span class="podium__place">3</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <ol class="scoreboard__list" aria-label="Classement complet">
+      @for (p of ranked(); track p.index) {
+        <li class="scoreboard__row" [class.is-me]="p.index === me()">
+          <span class="scoreboard__rank">{{ p.rank }}</span>
+          <span class="scoreboard__avatar" aria-hidden="true">{{ initial(p.name) }}</span>
+          <span class="scoreboard__name">
+            {{ p.name }}
+            @if (p.index === me()) {
+              <span class="scoreboard__me">Toi</span>
+            }
+          </span>
+          <span class="scoreboard__rowscore">{{ p.score }} pts</span>
+        </li>
+      }
+    </ol>
+
+    <button type="button" class="btn btn--primary scoreboard__btn" (click)="leave.emit()" autofocus>
+      Retour à l'accueil
+    </button>
+  </div>
+</div>

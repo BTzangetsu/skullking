@@ -1,0 +1,83 @@
+<main class="home">
+  <section class="home__card panel" aria-labelledby="home-title">
+    <header class="home__brand">
+      @if (!logoFailed()) {
+        <img
+          class="home__logo"
+          src="assets/logo.png"
+          alt="Skull King — Le Roi des Pirates"
+          (error)="logoFailed.set(true)"
+        />
+      } @else {
+        <h1 id="home-title" class="home__logo-fallback">Skull King</h1>
+        <p class="home__tagline">Le Roi des Pirates</p>
+      }
+    </header>
+
+    <p class="home__intro">Prends le large, mise sur tes plis et détrône le Skull King.</p>
+
+    @if (error()) {
+      <p class="home__error" role="alert">{{ error() }}</p>
+    }
+
+    <form class="home__form" (submit)="create($event)" novalidate>
+      <div class="field">
+        <label class="field__label" for="player-name">Ton pseudo</label>
+        <input
+          id="player-name"
+          class="input"
+          type="text"
+          name="name"
+          maxlength="20"
+          autocomplete="off"
+          placeholder="Capitaine Barbe-Rousse"
+          [value]="name()"
+          (input)="onNameInput($event)"
+          aria-describedby="name-hint"
+        />
+        <span id="name-hint" class="home__hint">1 à 20 caractères.</span>
+      </div>
+      <button type="submit" class="btn btn--primary home__submit" [disabled]="!nameValid() || busy()">
+        @if (loading() === 'create') {
+          Création du salon…
+        } @else {
+          Créer une partie
+        }
+      </button>
+    </form>
+
+    <div class="home__divider" aria-hidden="true"><span>ou</span></div>
+
+    <form class="home__form" (submit)="join($event)" novalidate>
+      <div class="field">
+        <label class="field__label" for="game-code">Code de la partie</label>
+        <input
+          id="game-code"
+          class="input input--code"
+          type="text"
+          name="code"
+          maxlength="5"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="ABC12"
+          [value]="code()"
+          (input)="onCodeInput($event)"
+        />
+      </div>
+      <button
+        type="submit"
+        class="btn btn--ghost home__submit"
+        [disabled]="!nameValid() || !codeValid() || busy()"
+      >
+        @if (loading() === 'join') {
+          Connexion au salon…
+        } @else {
+          Rejoindre
+        }
+      </button>
+    </form>
+
+    <p class="home__meta">2 à 7 joueurs · 10 manches · un onglet par joueur</p>
+  </section>
+</main>

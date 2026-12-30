@@ -1,0 +1,20 @@
+<div class="toasts" aria-live="polite" aria-atomic="false">
+  @for (toast of toasts(); track toast.id) {
+    <div
+      class="toast"
+      [class.toast--error]="toast.kind === 'error'"
+      [class.toast--success]="toast.kind === 'success'"
+      [attr.role]="toast.kind === 'error' ? 'alert' : 'status'"
+    >
+      <span class="toast__msg">{{ toast.message }}</span>
+      <button
+        type="button"
+        class="toast__close"
+        aria-label="Fermer la notification"
+        (click)="dismiss(toast.id)"
+      >
+        ×
+      </button>
+    </div>
+  }
+</div>

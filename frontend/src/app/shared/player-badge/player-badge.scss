@@ -1,0 +1,229 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(180deg, rgb(30 19 12 / 90%), rgb(14 9 6 / 94%));
+  border: 1px solid rgb(230 179 74 / 28%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+  color: var(--c-parchment);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.badge--active {
+  border-color: var(--c-gold-light);
+  box-shadow:
+    0 0 0 1px var(--c-gold-light),
+    0 0 20px rgb(247 217 139 / 45%),
+    0 6px 16px rgb(0 0 0 / 45%);
+  transform: translateY(-2px);
+}
+
+.badge--me {
+  background: linear-gradient(180deg, rgb(48 31 17 / 94%), rgb(20 13 8 / 96%));
+  border-color: rgb(230 179 74 / 48%);
+}
+
+.badge__avatar {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2a1708;
+  background: radial-gradient(circle at 35% 30%, var(--c-gold-light), var(--c-gold) 60%, var(--c-gold-dark));
+  border: 2px solid rgb(20 12 6 / 85%);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 45%);
+}
+
+.badge__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.badge__head {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.badge__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.badge__tag {
+  flex: 0 0 auto;
+  padding: 0.06rem 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgb(230 179 74 / 45%);
+  background: rgb(230 179 74 / 18%);
+  color: var(--c-gold-light);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.badge__tag--host {
+  border-color: rgb(248 220 144 / 60%);
+  background: rgb(248 220 144 / 22%);
+}
+
+.badge__stats {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  color: var(--c-parchment-dim);
+}
+
+.badge__stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.badge__stat b {
+  color: var(--c-parchment);
+  font-weight: 700;
+}
+
+.badge__label {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.badge__sep {
+  opacity: 0.5;
+}
+
+.badge__score {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--c-gold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge__pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgb(247 217 139 / 55%);
+  animation: pulseRing 1.6s ease-in-out infinite;
+}
+
+.badge--stacked {
+  flex-direction: column;
+  gap: 0.22rem;
+  width: 100%;
+  padding: 0.34rem 0.22rem 0.36rem;
+  text-align: center;
+}
+
+.badge--stacked .badge__avatar {
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.88rem;
+}
+
+.badge--stacked .badge__body {
+  width: 100%;
+  align-items: center;
+  gap: 0.06rem;
+}
+
+.badge--stacked .badge__head {
+  justify-content: center;
+  max-width: 100%;
+}
+
+.badge--stacked .badge__name {
+  font-size: 0.8rem;
+}
+
+.badge--stacked .badge__stats {
+  gap: 0.2rem;
+  font-size: 0.68rem;
+}
+
+.badge--stacked .badge__label {
+  font-size: 0.58rem;
+}
+
+.badge--stacked .badge__score {
+  font-size: 0.64rem;
+}
+
+.badge--stacked .badge__tag {
+  font-size: 0.5rem;
+  padding: 0.02rem 0.24rem;
+}
+
+@media (max-width: 720px) {
+  .badge--stacked .badge__stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1.25;
+    font-size: 0.62rem;
+  }
+
+  .badge--stacked .badge__stat {
+    gap: 0.18rem;
+  }
+
+  .badge--stacked .badge__sep {
+    display: none;
+  }
+
+  .badge--stacked .badge__label {
+    font-size: 0.54rem;
+  }
+
+  .badge--stacked .badge__name {
+    font-size: 0.72rem;
+  }
+
+  .badge--stacked .badge__tag {
+    display: none;
+  }
+
+  .badge--stacked.badge--me .badge__tag,
+  .badge--stacked .badge__tag--host {
+    display: inline-block;
+  }
+}

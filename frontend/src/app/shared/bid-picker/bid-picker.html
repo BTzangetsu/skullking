@@ -1,0 +1,31 @@
+<section class="bid-picker" aria-labelledby="bid-picker-title">
+  <div class="bid-picker__head">
+    <h2 id="bid-picker-title" class="bid-picker__title">Ton pari</h2>
+    <p class="bid-picker__hint">Combien de plis vas-tu remporter ?</p>
+  </div>
+  <div class="bid-picker__options" role="group" aria-label="Nombre de plis">
+    @for (n of options(); track n) {
+      <button
+        type="button"
+        class="bid-picker__option"
+        [class.is-selected]="selected() === n"
+        [attr.aria-pressed]="selected() === n"
+        (click)="select(n)"
+      >
+        {{ n }}
+      </button>
+    }
+  </div>
+  <button
+    type="button"
+    class="btn btn--primary bid-picker__confirm"
+    [disabled]="selected() === null"
+    (click)="confirm()"
+  >
+    @if (selected() === null) {
+      Choisis un nombre
+    } @else {
+      Valider le pari : {{ selected() }}
+    }
+  </button>
+</section>

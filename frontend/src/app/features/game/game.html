@@ -1,0 +1,173 @@
+<div class="game">
+  <header class="hud">
+    <div class="hud__round">
+      <span class="hud__round-label">Manche</span>
+      <strong>{{ round() }}</strong>
+      <span class="hud__round-total">/ {{ totalRounds }}</span>
+    </div>
+    <p class="hud__status" [class.hud__status--mine]="myTurn() || canBid()" role="status">
+      {{ statusText() }}
+    </p>
+    <button
+      type="button"
+      class="btn btn--ghost hud__leave"
+      [class.hud__leave--confirm]="confirmLeave()"
+      (click)="leave()"
+    >
+      {{ confirmLeave() ? 'Confirmer' : 'Quitter' }}
+    </button>
+  </header>
+
+  @if (!online()) {
+    <div class="conn-banner" role="status">Connexion interrompue — reconnexion automatique…</div>
+  }
+
+  <main class="table">
+    <section class="opponents" aria-label="Adversaires" [style.--opp-count]="opponents().length || 1">
+      @for (o of opponents(); track o.index) {
+        <div class="opponent" [style.left]="o.x + '%'" [style.top]="o.y + '%'">
+          <app-player-badge
+            [name]="o.player.name"
+            [score]="o.player.score"
+            [won]="o.player.won"
+            [bid]="o.player.bid"
+            [hasBid]="o.player.has_bid"
+            [active]="o.active"
+            [stacked]="true"
+            [isHost]="o.index === 0"
+          />
+          <div class="opponent__hand" aria-hidden="true">
+            @for (b of backFan(o.cards); track b) {
+              <app-card class="opponent__back" [card]="hiddenCard" [faceDown]="true" size="xs" />
+            }
+            <span class="opponent__count" [title]="o.cards + ' cartes en main'">{{ o.cards }}</span>
+          </div>
+        </div>
+      }
+    </section>
+
+    <section class="table-center" aria-label="Pli en cours">
+      <div class="trick-zone">
+        @if (trick().length === 0) {
+          <p class="trick-zone__empty">
+            @if (phase() === 'bidding') {
+              Les paris sont ouverts…
+            } @else {
+              Aucune carte jouée.
+            }
+          </p>
+        } @else {
+          <div class="trick">
+            @for (c of trick(); track c.player + ':' + c.id) {
+              <div class="trick__item">
+                <app-card [card]="c" size="md" />
+                <span class="trick__owner">{{ playerName(c.player) }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="me" aria-label="Ta zone">
+      <div class="me__badge">
+        <app-player-badge
+          [name]="myPlayer()?.name ?? ''"
+          [score]="myPlayer()?.score ?? 0"
+          [won]="myPlayer()?.won ?? 0"
+          [bid]="myPlayer()?.bid ?? null"
+          [hasBid]="myPlayer()?.has_bid ?? false"
+          [active]="myTurn()"
+          [isMe]="true"
+          [isHost]="me() === 0"
+        />
+      </div>
+
+      @if (phase() === 'bidding') {
+        @if (canBid()) {
+          <app-bid-picker [max]="hand().length" (confirmed)="placeBid($event)" />
+        } @else if (bidRecorded()) {
+          <p class="me__notice" role="status">
+            Pari enregistré : <strong>{{ myBid() }}</strong>.
+            @if (waitingForOthers()) {
+              En attente des autres joueurs…
+            }
+          </p>
+        }
+      }
+
+      @if (phase() !== 'finished' && hand().length > 0) {
+        <div class="hand" [style.--count]="hand().length" [style.--gaps]="handGaps()">
+          @for (entry of handLayout(); track entry.card.id; let i = $index) {
+            <div class="hand__slot" [style.--i]="i" [style.--rot]="entry.rotation + 'deg'" [style.--lift]="entry.lift + 'px'">
+              <button
+                type="button"
+                class="hand__btn"
+                [class.is-playable]="isPlayable(entry.card)"
+                [disabled]="!isPlayable(entry.card)"
+                [attr.aria-label]="'Jouer ' + label(entry.card)"
+                (click)="onCardClick(entry.card)"
+              >
+                <app-card
+                  [card]="entry.card"
+                  [playable]="isPlayable(entry.card)"
+                  [disabled]="!isPlayable(entry.card)"
+                />
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  </main>
+
+  @if (lastTrickBanner(); as banner) {
+    <div class="last-trick panel" role="status">
+      <div class="last-trick__text">
+        <span class="last-trick__eyebrow">Dernier pli</span>
+        <span class="last-trick__winner">Remporté par <strong>{{ banner.winnerName }}</strong></span>
+      </div>
+      <div class="last-trick__cards" aria-hidden="true">
+        @for (c of banner.trick.cards; track c.player) {
+          <app-card [card]="c" size="xs" />
+        }
+      </div>
+    </div>
+  }
+
+  @if (pendingTigress(); as tigress) {
+    <div class="modal" role="presentation" (click)="cancelTigress()">
+      <div
+        class="modal__panel panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tigress-title"
+        aria-describedby="tigress-desc"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="modal__card">
+          <app-card [card]="tigress" size="md" />
+        </div>
+        <h2 id="tigress-title" class="modal__title">La Tigresse</h2>
+        <p id="tigress-desc" class="modal__text">Choisis son rôle pour ce pli :</p>
+        <div class="modal__choices">
+          <button type="button" class="modal__choice tigress__choice" (click)="chooseTigress('pirate')">
+            <strong>Pirate</strong>
+            <span>Bat les Sirènes et les cartes numérotées.</span>
+          </button>
+          <button type="button" class="modal__choice tigress__choice" (click)="chooseTigress('fuite')">
+            <strong>Fuite</strong>
+            <span>Perd contre tout, sauf si tout le monde fuit.</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn--ghost modal__cancel" (click)="cancelTigress()">
+          Annuler
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (phase() === 'finished') {
+    <app-scoreboard [players]="players()" [me]="me()" (leave)="leaveNow()" />
+  }
+</div>

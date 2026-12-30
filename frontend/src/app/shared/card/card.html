@@ -1,0 +1,46 @@
+<div
+  class="card"
+  [class.card--back]="faceDown()"
+  [class.card--fallback]="failed()"
+  [class.card--playable]="playable() && !disabled()"
+  [class.card--disabled]="disabled()"
+  [attr.data-type]="card().type"
+  [attr.data-suit]="card().suit"
+>
+  @if (faceDown()) {
+    @if (!failed()) {
+      <img
+        class="card__img"
+        src="assets/dos.png"
+        alt="Dos de carte"
+        draggable="false"
+        (error)="failed.set(true)"
+      />
+    } @else {
+      <div class="card__back-fallback" aria-hidden="true">
+        <span class="card__back-mark">SK</span>
+      </div>
+    }
+  } @else if (!failed()) {
+    <img
+      class="card__img"
+      [src]="imageSrc()"
+      [alt]="label()"
+      draggable="false"
+      (error)="failed.set(true)"
+    />
+    @if (numbered()) {
+      <span class="card__number card__number--corner" aria-hidden="true">{{ card().value }}</span>
+      <span class="card__number card__number--center" aria-hidden="true">{{ card().value }}</span>
+    }
+  } @else {
+    <div class="card__fallback">
+      @if (numbered()) {
+        <span class="card__fallback-value">{{ card().value }}</span>
+        <span class="card__fallback-name">{{ suitLabel() }}</span>
+      } @else {
+        <span class="card__fallback-name">{{ label() }}</span>
+      }
+    </div>
+  }
+</div>

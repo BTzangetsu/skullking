@@ -1,0 +1,77 @@
+<main class="lobby">
+  <section class="lobby__panel panel" aria-labelledby="lobby-title">
+    <header class="lobby__head">
+      <p class="lobby__eyebrow">Salon d'attente</p>
+      <h1 id="lobby-title" class="lobby__title">Équipage à bord</h1>
+    </header>
+
+    <div class="lobby__code-block">
+      <span class="lobby__code-label">Code de la partie</span>
+      <div class="lobby__code-row">
+        <strong class="lobby__code">{{ code() }}</strong>
+        <button type="button" class="btn btn--ghost lobby__copy" (click)="copyCode()">
+          {{ copied() ? 'Copié' : 'Copier' }}
+        </button>
+      </div>
+      <p class="lobby__code-hint">Partage ce code pour inviter des pirates.</p>
+    </div>
+
+    <div class="lobby__players-head">
+      <h2 class="lobby__players-title">Joueurs</h2>
+      <span class="lobby__count" [class.is-full]="count() >= maxPlayers">
+        {{ count() }}/{{ maxPlayers }}
+      </span>
+    </div>
+
+    <ul class="lobby__players" aria-label="Joueurs dans le salon">
+      @for (p of players(); track $index) {
+        <li class="lobby__player">
+          <app-player-badge
+            [name]="p.name"
+            [score]="p.score"
+            [won]="p.won"
+            [bid]="p.bid"
+            [hasBid]="p.has_bid"
+            [isMe]="$index === me()"
+            [isHost]="$index === 0"
+          />
+        </li>
+      }
+      @for (slot of emptySlots(); track slot) {
+        <li class="lobby__slot" aria-hidden="true">Place libre</li>
+      }
+    </ul>
+
+    <footer class="lobby__actions">
+      @if (isHost()) {
+        <button
+          type="button"
+          class="btn btn--primary lobby__start"
+          [disabled]="!canStart() || starting()"
+          (click)="start()"
+        >
+          @if (starting()) {
+            Lancement…
+          } @else {
+            Lancer la partie
+          }
+        </button>
+        @if (count() < minPlayers) {
+          <p class="lobby__hint">Il faut au moins {{ minPlayers }} joueurs pour lever l'ancre.</p>
+        } @else {
+          <p class="lobby__hint">Tu es le capitaine : à toi de lancer.</p>
+        }
+      } @else {
+        <p class="lobby__waiting" role="status">
+          En attente du capitaine<span class="lobby__dots" aria-hidden="true">…</span>
+        </p>
+      }
+      @if (!online()) {
+        <p class="lobby__offline" role="status">Connexion interrompue — reconnexion automatique…</p>
+      }
+      <button type="button" class="btn btn--ghost lobby__leave" (click)="leave()">
+        Quitter le salon
+      </button>
+    </footer>
+  </section>
+</main>
